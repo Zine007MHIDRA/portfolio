@@ -51,35 +51,35 @@ export const caseStudies: CaseStudy[] = [
       "Energy-constrained point-mass Formula 1 lap time, tyre degradation, and pit-strategy simulator covering 2025 fixed-wing and 2026 active-aero regulations.",
     liveUrl: "https://f1-lap-strat-sim.vercel.app/",
     repoUrl: "https://github.com/Zine007MHIDRA/F1LapStratSim",
-    stack: ["Python", "NumPy", "TypeScript", "Next.js", "FastF1"],
+    stack: ["Next.js 16", "TypeScript", "React 19", "Recharts", "Python", "FastF1"],
     highlights: [
-      "Multi-sweep forward-backward lap solver with load-sensitive tyre grip",
+      "3-sweep forward-backward lap solver with load-sensitive tyre grip and elevation",
       "2026 active aero (Z-mode / X-mode) and ERS 4 MJ/lap clipping model",
       "Warm-up, plateau, and cliff tyre degradation across 5 compounds",
-      "Live pit-wall simulator with sector sparklines, ghost car, and 100 Hz telemetry",
+      "24 GP circuits with 100 Hz telemetry channels and 20-driver ghost comparison",
     ],
     problem:
-      "Full Formula 1 team simulators are proprietary, while simple spreadsheet calculators ignore how hybrid energy depletion, load-sensitive tyre grip, and aero mode switches interact across a lap and an entire race stint. F1LapStratSim models both single-lap vehicle physics and multi-stint pit strategy in an interactive Python engine and Streamlit web app across 9 circuits.",
+      "Full Formula 1 team simulators are proprietary, while simple spreadsheet calculators ignore how hybrid energy depletion, load-sensitive tyre grip, and aero mode switches interact across a lap and an entire race stint. F1LapStratSim models both single-lap vehicle physics and multi-stint pit strategy across all 24 Formula 1 Grand Prix circuits in a client-side TypeScript engine (Next.js / Recharts) backed by a validated Python and FastF1 physics suite.",
     algorithmsAndTech: [
       {
         name: "Multi-Sweep Forward-Backward Quasi-Steady-State Solver",
         detail:
-          "Runs 3 monotonic convergence sweeps (lap_sim.py) with damped fixed-point corner-speed iteration, p = 1.6 friction ellipse, and lateral grip reservation during corner-exit acceleration.",
+          "Discretizes circuits at 3 m resolution (src/engine/lapSim.ts) and runs 3 monotonic convergence sweeps with damped fixed-point corner-speed iteration, p = 1.6 friction ellipse, and lateral grip reservation during corner-exit acceleration.",
       },
       {
-        name: "Load-Sensitive Tyres & ISA Air Density",
+        name: "Load-Sensitive Tyres, Track Elevation & ISA Air Density",
         detail:
-          "Computes effective grip as mu_eff = mu * (N / mg)^(-0.05), caps carbon braking at 5.5 g, and derives per-circuit air density from altitude and track temperature via the ISA barometric formula.",
+          "Computes effective grip as mu_eff = mu * (N / mg)^(-0.05), caps carbon braking at 5.5 g, computes circuit elevation profiles (trackElevation.ts), and derives air density from altitude and temperature via the ISA barometric formula.",
       },
       {
         name: "Hybrid Powertrain & ERS Clipping Pass",
         detail:
-          "Integrates battery state-of-charge around the lap (_integrate_ers) for ICE + MGU-K (400 kW + 350 kW in 2026 with no MGU-H), reproducing end-of-straight clipping when the 4 MJ store depletes.",
+          "Runs 3 ERS state-of-charge passes around the lap for ICE + MGU-K (400 kW + 350 kW in 2026 with no MGU-H), reproducing end-of-straight clipping when the 4 MJ store depletes.",
       },
       {
         name: "Tyre Degradation & Brute-Force Pit Strategy Optimizer",
         detail:
-          "Models cold warm-up, thermal plateau, and cliff drop-off across Soft, Medium, Hard, Inter, and Wet compounds with fuel burn-off (110 kg / 90 kg race trim vs. 15 kg qualifying trim) and evaluates 1-stop and 2-stop windows.",
+          "Models cold warm-up, thermal plateau, and cliff drop-off across Soft, Medium, Hard, Inter, and Wet compounds with fuel burn-off (110 kg / 90 kg race trim vs. qualifying trim) and evaluates 1-stop and 2-stop windows.",
       },
     ],
     challenges: [
@@ -107,8 +107,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "Circuits & Car Eras",
-        value: "9 Tracks / 2 Eras",
-        detail: "Supports 2025 fixed-wing + DRS and 2026 active-aero (Z-mode / X-mode) power units.",
+        value: "24 Tracks / 2 Eras",
+        detail: "Covers the full 24-circuit F1 calendar with 2025 fixed-wing + DRS and 2026 active-aero (Z-mode / X-mode) power units.",
       },
       {
         label: "Live Deployment",
@@ -124,12 +124,11 @@ export const caseStudies: CaseStudy[] = [
       caption: "Live deployment at f1-lap-strat-sim.vercel.app showing simulated lap telemetry, Bahrain GP track map, and 100 Hz speed, pedal, G-force, and ERS channels.",
     },
     architecture: [
-      { file: "car_model.py", role: "Point-mass vehicle parameters, ISA air density, 2025/2026 aero & hybrid powertrains" },
-      { file: "lap_sim.py", role: "3-sweep forward-backward solver, friction ellipse, and ERS state-of-charge pass" },
-      { file: "tyre_model.py", role: "Warm-up, thermal plateau, and cliff curves weighted by circuit tyre stress" },
-      { file: "race_sim.py & strategy_optimizer.py", role: "Lap-by-lap fuel burn-off simulation and 1-stop / 2-stop search" },
-      { file: "track_geometry.py & map_viz.py", role: "Closed-loop (x, y) reconstruction and Plotly animated speed replay" },
-      { file: "validate_fastf1.py", role: "Multi-circuit calibration harness comparing simulated traces vs. FastF1 telemetry" },
+      { file: "src/engine/lapSim.ts & carModel.ts", role: "TypeScript 3-sweep forward-backward solver, ERS pass, ISA air density, and 2025/2026 powertrains" },
+      { file: "src/engine/tyreModel.ts & strategyOptimizer.ts", role: "5-compound warm-up/cliff degradation and 1-stop / 2-stop pit strategy optimizer" },
+      { file: "src/engine/trackElevation.ts & src/data/circuits.ts", role: "24 Grand Prix circuit segment models and elevation profile solver" },
+      { file: "src/components/SimulatorView.tsx & TelemetryChart.tsx", role: "Interactive Next.js pit-wall UI, Recharts 100 Hz telemetry, and 20-driver ghost comparison" },
+      { file: "car_model.py, lap_sim.py & validate_fastf1.py", role: "Reference Python physics engine, FastF1 calibration harness, and 25 regression tests" },
     ],
   },
   {
@@ -142,12 +141,12 @@ export const caseStudies: CaseStudy[] = [
       "Cyber deception, adversary threat intelligence, and autonomous SOAR host-containment platform deployed on Vercel Serverless and Windows.",
     liveUrl: "https://honeygrid.vercel.app",
     repoUrl: "https://github.com/Zine007MHIDRA/HoneyGrid",
-    stack: ["Python", "FastAPI", "Vercel Serverless", "Leaflet", "Windows Firewall"],
+    stack: ["Python", "FastAPI", "PostgreSQL / SQLite", "Leaflet", "Vercel Serverless"],
     highlights: [
-      "7 decoy vectors: Web canary, AWS IAM, Git config, KeePass, .env, PDF, honeyfiles",
-      "ASN, VPN/Tor scoring and WebGL / WebRTC browser hardware fingerprinting",
-      "Real-time dark-mode SOC dashboard with live Leaflet world threat map",
-      "Automated Windows Firewall SOAR containment CLI and post-mortem reports",
+      "7 decoy vectors: Web canary, PDF beacon, AWS IAM, .env, Git config, KeePass, honeyfiles",
+      "Client tool signatures (cURL, sqlmap, Nmap, Burp) plus WebGL and WebRTC probes",
+      "ASN, Tor exit-node, and VPN risk scoring with live Leaflet threat map",
+      "Windows Firewall SOAR containment CLI, Discord/email alerts, and 4 pytest security suites",
     ],
     problem:
       "Traditional security alerts often fire only after an attacker has already pivoted through internal files or credentials. HoneyGrid plants high-credibility decoy assets across cloud endpoints and local Windows filesystems to detect reconnaissance immediately, fingerprint the adversary, and isolate hostile IPs automatically.",
@@ -158,19 +157,19 @@ export const caseStudies: CaseStudy[] = [
           "Generates cryptographic canary URLs (/t/{token_id}), decoy AWS IAM keys (~/.aws/credentials), .git/config remotes, KeePass 2.x vaults (.kdbx), .env.production backups, beacon PDFs, and local filesystem tripwires.",
       },
       {
-        name: "Browser Hardware & WebRTC LAN Fingerprinting",
+        name: "Browser Hardware, WebRTC & Tool Signature Fingerprinting",
         detail:
-          "Captures WebGL GPU renderer strings, screen resolution, CPU core count, timezone, and WebRTC local LAN IP leaks silently when a decoy endpoint is opened.",
+          "Combines User-Agent scanner/exploit detection (cURL, sqlmap, Nikto, Nmap, Burp Suite, OWASP ZAP) in fingerprint.py with silent WebGL GPU, CPU core, memory, and WebRTC LAN IP probes on decoy triggers.",
       },
       {
         name: "ASN / VPN / Tor Risk Scoring Engine",
         detail:
-          "Enriches source IPs with commercial VPN, Tor exit node, and datacenter ASN checks to compute a 0 to 100% Adversary Risk Score before dispatching Discord SOC alerts.",
+          "Enriches source IPs with Tor exit-node verification and 21 cloud/hosting ASN checks to compute a 0 to 100% Adversary Threat Score before dispatching Discord and email SOC alerts.",
       },
       {
-        name: "MITRE ATT&CK Mapping & SOAR Containment",
+        name: "Security Hardening, MITRE Mapping & SOAR Containment",
         detail:
-          "Maps triggers to T1552.001, T1083, T1082, and T1021, and provides Windows Firewall isolation commands (cli.py isolate-ip) plus automated executive post-mortem reports.",
+          "Maps triggers to MITRE ATT&CK (T1552.001, T1083, T1082, T1021), enforces auth, rate limiting, secret redaction, and audit logging, and provides Windows Firewall isolation via cli.py.",
       },
     ],
     challenges: [
@@ -197,15 +196,16 @@ export const caseStudies: CaseStudy[] = [
         detail: "Live dark-mode SOC interface with Leaflet world map, risk scoring, and Discord webhooks.",
       },
       {
-        label: "Automated Testing",
-        value: "4-Phase Red Team Sim",
-        detail: "Verified end-to-end via simulate_adversary.py (curl recon, proxy unmask, .env scrape, WebRTC probe).",
+        label: "Security Test Suite",
+        value: "4 Suites + Red Sim",
+        detail: "Verified across 4 pytest security/hardening test suites plus simulate_adversary.py.",
       },
     ],
     architecture: [
-      { file: "api/index.py & vercel.json", role: "Serverless FastAPI canary listener (/t/{token_id}) and SOC web dashboard" },
-      { file: "cli.py", role: "Decoy generator, listener, Windows honeyfile watcher, and SOAR firewall blocker" },
-      { file: "simulate_adversary.py", role: "4-phase automated adversary verification harness" },
+      { file: "api/index.py & honeygrid/server/", role: "FastAPI canary listener (/t/{token_id}), bland 401 decoy beacon, and Leaflet SOC UI" },
+      { file: "honeygrid/core/", role: "Token generators, threat intel, Tor/geo enrichment, fingerprinting, auth, redaction, and containment" },
+      { file: "honeygrid/alerts & watchers/", role: "Discord and email alert dispatchers plus local Windows filesystem tripwire watcher" },
+      { file: "tests/ & simulate_adversary.py", role: "Security hardening, incident drawer, geolocation, and 4-phase adversary test suites" },
     ],
     screenshot: {
       src: "/Honeygrid.png",
@@ -222,75 +222,75 @@ export const caseStudies: CaseStudy[] = [
     domain: "FULL-STACK & DESKTOP",
     title: "Aether Audiophile",
     tagline:
-      "Zero-storage music streaming web app and Windows Electron desktop client featuring real-time LUFS normalization, synced lyrics, and a 10-band EQ.",
+      "Zero-storage music streaming app for web, Windows desktop (Electron), and Android (Capacitor) featuring LUFS normalization, synced lyrics, and a 5-band EQ.",
     liveUrl: "https://privatestudio-puce.vercel.app",
     repoUrl: "https://github.com/Zine007MHIDRA/aether-audiophile",
-    stack: ["Next.js 14", "TypeScript", "Electron", "Zustand", "Tailwind CSS"],
+    stack: ["Next.js 14", "TypeScript", "Electron", "Capacitor", "Supabase", "Zustand"],
     highlights: [
       "Dual audio engine with HTTP 206 byte-range direct streaming fallback",
-      "Real-time -14 LUFS loudness normalization with peak limiter headroom",
-      "10-band graphic EQ, dynamic crossfade, and multi-mode spectrum visualizer",
-      "Shipped as both a Vercel web app and a 174 MB portable Windows .exe",
+      "LUFS loudness targets (-16 / -14 / -11 LUFS) and 1 to 12 s crossfade blending",
+      "5-band graphic EQ (60 Hz to 12 kHz), visualizer, and LRCLIB synced lyrics",
+      "Web app, Supabase cloud playlists, Android Capacitor config, and Windows .exe release",
     ],
     problem:
-      "Desktop music players either require gigabytes of local files or wrap cluttered web players without consistent loudness leveling, system media keys, or precision EQ. Aether delivers an audiophile-focused interface across web and Windows desktop with zero local storage footprint.",
+      "Music listeners often have to choose between gigabytes of local files or cluttered web players without loudness targets, precision EQ, or cross-platform desktop and mobile packaging. Aether delivers a zero-storage audiophile interface across web, Windows desktop, and Android with cloud-synced playlists.",
     algorithmsAndTech: [
       {
         name: "Dual Audio Engine & HTTP 206 Range Proxy",
         detail:
-          "Pairs embedded Chromium playback with a seamless fallback to direct lossless-style streaming (/api/stream) supporting HTTP 206 byte-range seeking and YouTube Music resolution via Innertube.",
+          "Pairs embedded playback with direct streaming (/api/stream) supporting HTTP 206 partial-content byte-range seeking, live Billboard Hot 100 catalog sync, and Innertube search.",
       },
       {
-        name: "Real-Time LUFS Loudness & Crossfade DSP",
+        name: "LUFS Loudness Presets & Crossfade DSP",
         detail:
-          "Dedicated audio-dynamics-store estimates real-time LUFS loudness, levels tracks toward a -14 LUFS target with peak limiter headroom, and blends track transitions with dynamic crossfade and a sleep micro-fade.",
+          "Dedicated audio-dynamics-store manages -16, -14, and -11 LUFS loudness presets with peak limiter headroom, dynamic 1 to 12 s crossfade blending, and a sleep micro-fade timer.",
       },
       {
-        name: "10-Band EQ, Spectrum Visualizer & Synced Lyrics",
+        name: "5-Band Graphic EQ, Visualizer & Synced Lyrics",
         detail:
-          "Integrates preamp and 10-band parametric EQ controls, high-FPS bars/wave/radial spectrum modes, and clickable time-synced lyrics powered by LRCLIB.",
+          "Provides a 5-band graphic equalizer (60 Hz, 250 Hz, 1 kHz, 4 kHz, 12 kHz from -12 to +12 dB) with curated presets, spectrum visualizer modes, and LRCLIB time-synced lyrics.",
       },
       {
-        name: "Electron Desktop Packaging",
+        name: "Electron Desktop, Capacitor Android & Supabase Auth",
         detail:
-          "Wraps the Next.js server inside electron/main.js with Windows global media key shortcuts (Play/Pause, Next, Previous), system tray integration, and portable .exe / NSIS builds.",
+          "Packages the Next.js server inside Electron (global media shortcuts and tray controls), configures Capacitor 8 Android builds, and persists user playlists with Supabase SSR auth.",
       },
     ],
     challenges: [
       {
         title: "Reliable seeking and fallback across streaming sources",
         detail:
-          "Handling arbitrary seek scrubbing over proxied streams requires proper HTTP 206 partial-content byte-range handling in /api/stream combined with clean state handoff inside Zustand stores.",
+          "Handling arbitrary seek scrubbing over proxied streams requires forwarding Range requests and returning HTTP 206 Content-Range headers in /api/stream with clean state handoff in Zustand.",
       },
       {
         title: "Consistent perceived loudness without clipping",
         detail:
-          "Streaming tracks vary widely in mastering loudness; estimating LUFS in real time while reserving peak limiter headroom prevents distortion when crossfading or boosting EQ bands.",
+          "Streaming tracks vary widely in mastering loudness; applying selectable LUFS targets (-16 / -14 / -11 LUFS) with peak limiter headroom prevents distortion during crossfades and EQ boosts.",
       },
     ],
     results: [
       {
-        label: "Cross-Platform Delivery",
-        value: "Web + 174 MB .exe",
-        detail: "Live Next.js deployment on Vercel plus standalone Aether-1.0.0-Portable.exe on GitHub Releases.",
+        label: "Multi-Platform Build",
+        value: "Web + Win .exe + Android",
+        detail: "Live Vercel web app, ~144 MB (151 MB) portable Windows .exe release, and Capacitor Android project.",
       },
       {
         label: "Audio Processing",
-        value: "-14 LUFS / 10-Band EQ",
-        detail: "Real-time loudness leveling, crossfade blending, and bars/wave/radial spectrum visualizer.",
+        value: "-14 LUFS / 5-Band EQ",
+        detail: "Selectable -16/-14/-11 LUFS presets, 1 to 12 s crossfade, and spectrum visualizer.",
       },
       {
-        label: "OS Integration",
-        value: "Tray & Media Keys",
-        detail: "Global Windows media controls and instant LRCLIB synchronized lyric seeking.",
+        label: "Cloud & OS Integration",
+        value: "Supabase + Tray Keys",
+        detail: "Supabase Auth & playlist sync, global Windows media keys, and LRCLIB lyric seeking.",
       },
     ],
     architecture: [
-      { file: "electron/main.js", role: "Desktop host with embedded Next.js server, tray, and global media shortcuts" },
+      { file: "electron/main.js & capacitor.config.ts", role: "Electron Windows desktop host (tray + media keys) and Capacitor 8 Android configuration" },
       { file: "src/app/api/stream/route.ts", role: "On-demand audio stream proxy with HTTP 206 byte-range seeking" },
-      { file: "src/app/api/search & lyrics", role: "Innertube metadata search and LRCLIB synchronized lyrics endpoints" },
-      { file: "src/store/player-store.ts", role: "Zustand playback queue, repeat, shuffle, and vault state" },
-      { file: "src/store/audio-dynamics-store.ts", role: "Real-time LUFS loudness normalization and crossfade blending" },
+      { file: "src/app/api/search, home & lyrics", role: "Innertube metadata search, Billboard Hot 100 catalog, and LRCLIB synced lyrics" },
+      { file: "src/lib/supabase & auth-store.ts", role: "Supabase authentication, password strength checks, and cloud playlist sync" },
+      { file: "src/store/audio-dynamics-store.ts & equalizer-store.ts", role: "LUFS loudness presets, crossfade blending, and 5-band parametric EQ state" },
     ],
     screenshot: {
       src: "/aetherMUSIC.png",

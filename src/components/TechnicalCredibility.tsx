@@ -4,15 +4,15 @@ import { caseStudies } from "@/data/project-case-studies";
 const CORE_STACK_GROUPS = [
   {
     category: "Simulation & Numerical Python",
-    tools: "Python, NumPy, FastF1, Streamlit, Plotly, MATLAB, SPSS",
+    tools: "Python, NumPy, FastF1, Recharts, Streamlit, MATLAB, SPSS",
   },
   {
-    category: "Full-Stack Web & Desktop",
-    tools: "TypeScript, Next.js, React, Electron, Zustand, Tailwind CSS, Supabase, Vercel",
+    category: "Full-Stack Web, Desktop & Mobile",
+    tools: "TypeScript, Next.js, React, Electron, Capacitor, Zustand, Tailwind CSS, Supabase, Vercel",
   },
   {
     category: "Systems, Security & Core CS",
-    tools: "FastAPI, Linux, C, Git / GitHub, OOP, UML, Data Structures, Relational Databases",
+    tools: "FastAPI, PostgreSQL / SQLite, Linux, C, Git / GitHub, OOP, UML, Data Structures",
   },
 ];
 
