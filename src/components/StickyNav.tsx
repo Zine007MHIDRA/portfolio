@@ -43,6 +43,15 @@ export function StickyNav({ login }: { login: string }) {
           >
             Activity
           </a>
+          <a
+            href={portfolioConfig.cvEnUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open English resume PDF in a new tab"
+            className="hidden sm:inline-flex items-center min-h-[44px] px-3 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+          >
+            Resume
+          </a>
           <RollingPill
             href="#contact"
             label="CONTACT"

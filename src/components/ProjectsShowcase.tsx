@@ -109,49 +109,53 @@ export function ProjectsShowcase({
             </span>
           </a>
 
-          <div
-            role="tablist"
-            aria-label="Filter additional repositories"
-            className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--line)] pt-5"
-          >
-            {filters.map((item, index) => {
-              const selected = activeFilter === item.key;
-              return (
-                <button
-                  key={item.key}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  tabIndex={selected ? 0 : -1}
-                  aria-controls="more-projects"
-                  onClick={() => setActiveFilter(item.key)}
-                  onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`min-h-[44px] inline-flex items-center px-1 font-mono-editorial text-[11px] uppercase tracking-[0.15em] border-b-2 transition-colors ${
-                    selected
-                      ? "border-[var(--accent)] text-[var(--ink)] font-medium"
-                      : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
+          {additionalProjects.length > 0 && (
+            <div
+              role="tablist"
+              aria-label="Filter additional repositories"
+              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--line)] pt-5"
+            >
+              {filters.map((item, index) => {
+                const selected = activeFilter === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    aria-controls="more-projects"
+                    onClick={() => setActiveFilter(item.key)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
+                    className={`min-h-[44px] inline-flex items-center px-1 font-mono-editorial text-[11px] uppercase tracking-[0.15em] border-b-2 transition-colors ${
+                      selected
+                        ? "border-[var(--accent)] text-[var(--ink)] font-medium"
+                        : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
-      <div id="more-projects-panel" role="tabpanel">
-        <ProjectLedger
-          id="more-projects"
-          sectionLabel="More Builds"
-          projects={filteredAdditional}
-          emptyMessage="No additional repositories match this filter."
-          onResetFilter={() => setActiveFilter("all")}
-        />
-      </div>
+      {additionalProjects.length > 0 && (
+        <div id="more-projects-panel" role="tabpanel">
+          <ProjectLedger
+            id="more-projects"
+            sectionLabel="More Builds"
+            projects={filteredAdditional}
+            emptyMessage="No additional repositories match this filter."
+            onResetFilter={() => setActiveFilter("all")}
+          />
+        </div>
+      )}
     </>
   );
 }

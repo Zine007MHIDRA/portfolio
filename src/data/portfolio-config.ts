@@ -18,8 +18,11 @@ export interface PortfolioConfig {
   email: string;
   githubUrl: string;
   linkedinUrl: string;
+  cvFrUrl: string;
+  cvEnUrl: string;
   heroVideo: string | null;
   heroPoster: string | null;
+  restrictToConfigured: boolean;
   featuredOrder: string[];
   secondaryOrder: string[];
   hiddenRepos: string[];
@@ -41,17 +44,13 @@ export const portfolioConfig: PortfolioConfig = {
   email: "zine.mhidra@gmail.com",
   githubUrl: "https://github.com/Zine007MHIDRA",
   linkedinUrl: "https://www.linkedin.com/in/zine-el-abidine-mhidra-bbb805374/",
+  cvFrUrl: "/cv/CV_ZineElAbidine_Mhidra_FR.pdf",
+  cvEnUrl: "/cv/CV_ZineElAbidine_Mhidra_EN.pdf",
   heroVideo: "/media/hero.mp4",
   heroPoster: "/media/hero-poster.jpg",
-  featuredOrder: ["F1LapStratSim", "HoneyGrid", "aether-audiophile", "Noir"],
-  secondaryOrder: [
-    "Ecom",
-    "InteractiveShowRoom",
-    "ECHO",
-    "Flow",
-    "TideCaller",
-    "healthcare-data-cleaning",
-  ],
+  restrictToConfigured: true,
+  featuredOrder: ["F1LapStratSim", "HoneyGrid", "aether-audiophile"],
+  secondaryOrder: [],
   hiddenRepos: ["portfolio"],
   projectOverrides: {
     F1LapStratSim: {
@@ -61,9 +60,6 @@ export const portfolioConfig: PortfolioConfig = {
       category: "Web App / Python",
     },
     "aether-audiophile": {
-      category: "Web App / TypeScript",
-    },
-    Noir: {
       category: "Web App / TypeScript",
     },
   },

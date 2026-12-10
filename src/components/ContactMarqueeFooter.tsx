@@ -131,6 +131,22 @@ export function ContactMarqueeFooter({
               className="font-mono-editorial text-[11px] uppercase tracking-[0.14em] px-4"
             />
             <RollingPill
+              href={portfolioConfig.cvEnUrl}
+              label="CV (EN)"
+              ariaLabel="Open English resume PDF in a new tab"
+              variant="outline"
+              external
+              className="font-mono-editorial text-[11px] uppercase tracking-[0.14em] px-4"
+            />
+            <RollingPill
+              href={portfolioConfig.cvFrUrl}
+              label="CV (FR)"
+              ariaLabel="Open French resume PDF in a new tab"
+              variant="outline"
+              external
+              className="font-mono-editorial text-[11px] uppercase tracking-[0.14em] px-4"
+            />
+            <RollingPill
               href={`${profileUrl}?tab=repositories`}
               label="REPOSITORIES"
               variant="outline"

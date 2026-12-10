@@ -135,9 +135,18 @@ export async function getPortfolioData(): Promise<PortfolioData> {
   const rawRepos = live ? live.repos : fallbackRepos;
 
   const hidden = new Set(portfolioConfig.hiddenRepos.map((r) => r.toLowerCase()));
-  const eligible = rawRepos
-    .filter((repo) => !repo.fork && !repo.archived && !hidden.has(repo.name.toLowerCase()))
-    .map(mapRepo);
+  const configuredNames = new Set(
+    [...portfolioConfig.featuredOrder, ...portfolioConfig.secondaryOrder].map((r) => r.toLowerCase())
+  );
+
+  const eligibleRawRepos = rawRepos.filter(
+    (repo) =>
+      !repo.fork &&
+      !repo.archived &&
+      !hidden.has(repo.name.toLowerCase()) &&
+      (!portfolioConfig.restrictToConfigured || configuredNames.has(repo.name.toLowerCase()))
+  );
+  const eligible = eligibleRawRepos.map(mapRepo);
 
   const byName = new Map(eligible.map((item) => [item.name.toLowerCase(), item]));
 
@@ -152,8 +161,8 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     }
   }
 
-  // Fill up to 4 featured slots by stars then recency if fewer configured names matched.
-  if (featuredProjects.length < 4) {
+  // Fill up to 4 featured slots by stars then recency only when unrestricted.
+  if (!portfolioConfig.restrictToConfigured && featuredProjects.length < 4) {
     const remaining = eligible
       .filter((item) => !used.has(item.name.toLowerCase()))
       .sort((a, b) => b.stars - a.stars);
@@ -173,10 +182,12 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     }
   }
 
-  for (const item of eligible) {
-    if (!used.has(item.name.toLowerCase())) {
-      additionalProjects.push(item);
-      used.add(item.name.toLowerCase());
+  if (!portfolioConfig.restrictToConfigured) {
+    for (const item of eligible) {
+      if (!used.has(item.name.toLowerCase())) {
+        additionalProjects.push(item);
+        used.add(item.name.toLowerCase());
+      }
     }
   }
 
@@ -184,7 +195,8 @@ export async function getPortfolioData(): Promise<PortfolioData> {
   let totalStars = 0;
   let liveDeployments = 0;
 
-  for (const repo of rawRepos) {
+  const statsSourceRepos = portfolioConfig.restrictToConfigured ? eligibleRawRepos : rawRepos;
+  for (const repo of statsSourceRepos) {
     totalStars += repo.stargazers_count;
     if (normalizeUrl(repo.homepage)) {
       liveDeployments += 1;
