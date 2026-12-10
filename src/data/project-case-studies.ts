@@ -33,6 +33,8 @@ export interface CaseStudy {
   architecture: CaseStudyModule[];
   screenshot?: {
     src: string;
+    width: number;
+    height: number;
     alt: string;
     caption: string;
   };
@@ -115,9 +117,11 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     screenshot: {
-      src: "/media/projects/f1lapstratsim.png",
-      alt: "F1LapStratSim live pit-wall simulator showing simulated lap time, sector sparklines, vehicle calibration controls, and Bahrain GP track map.",
-      caption: "Live deployment at f1-lap-strat-sim.vercel.app showing simulated lap telemetry, tyre/fuel calibration, and interactive track map.",
+      src: "/f1sim.png",
+      width: 1920,
+      height: 1079,
+      alt: "F1LapStratSim live pit-wall simulator showing simulated lap time, sector sparklines, Bahrain GP track map, and 100 Hz speed, pedal, G-force, and ERS energy telemetry channels.",
+      caption: "Live deployment at f1-lap-strat-sim.vercel.app showing simulated lap telemetry, Bahrain GP track map, and 100 Hz speed, pedal, G-force, and ERS channels.",
     },
     architecture: [
       { file: "car_model.py", role: "Point-mass vehicle parameters, ISA air density, 2025/2026 aero & hybrid powertrains" },
@@ -204,7 +208,9 @@ export const caseStudies: CaseStudy[] = [
       { file: "simulate_adversary.py", role: "4-phase automated adversary verification harness" },
     ],
     screenshot: {
-      src: "/media/projects/honeygrid.png",
+      src: "/Honeygrid.png",
+      width: 1920,
+      height: 1045,
       alt: "HoneyGrid Sentinel web interface displaying the Plant, Trip, Identify, and Contain cyber deception workflow.",
       caption: "Live deployment at honeygrid.vercel.app presenting the Plant, Trip, Identify, and Contain workflow.",
     },
@@ -287,7 +293,9 @@ export const caseStudies: CaseStudy[] = [
       { file: "src/store/audio-dynamics-store.ts", role: "Real-time LUFS loudness normalization and crossfade blending" },
     ],
     screenshot: {
-      src: "/media/projects/aether-audiophile.png",
+      src: "/aetherMUSIC.png",
+      width: 1920,
+      height: 1079,
       alt: "Aether Audio Studio web player showing the Discover catalog, featured track card, and bottom audio dynamics control bar.",
       caption: "Live deployment at privatestudio-puce.vercel.app showing the Aether Audio Studio player, catalog grid, and audio controls.",
     },

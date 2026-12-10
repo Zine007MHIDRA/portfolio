@@ -106,10 +106,10 @@ export default async function CaseStudyPage({
               <img
                 src={study.screenshot.src}
                 alt={study.screenshot.alt}
-                width={1440}
-                height={900}
+                width={study.screenshot.width}
+                height={study.screenshot.height}
                 fetchPriority="high"
-                className="w-full h-auto aspect-[16/10] object-cover object-top"
+                className="w-full h-auto block"
               />
               <figcaption className="px-2 pt-3 pb-1 font-mono-editorial text-[11px] tracking-[0.06em] text-[var(--ink-muted)]">
                 {study.screenshot.caption}

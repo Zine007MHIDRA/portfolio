@@ -153,9 +153,9 @@ export function ProjectLedger({
                         <img
                           src={study.screenshot.src}
                           alt={study.screenshot.alt}
-                          width={1440}
-                          height={900}
-                          className="w-full h-auto aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                          width={study.screenshot.width}
+                          height={study.screenshot.height}
+                          className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.015]"
                         />
                       </Link>
                     </div>
