@@ -10,7 +10,7 @@ export default function Loading() {
           Loading portfolio
         </p>
         <p className="mt-4 text-base sm:text-lg text-[var(--ink)]">
-          Fetching public repositories and activity for @Zine007MHIDRA...
+          Loading case studies and portfolio for @Zine007MHIDRA...
         </p>
       </div>
     </div>

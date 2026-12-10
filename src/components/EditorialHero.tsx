@@ -7,23 +7,15 @@ import { RollingPill } from "@/components/RollingPill";
 interface EditorialHeroProps {
   login: string;
   bio: string;
-  publicRepos: number;
-  liveDeployments: number;
-  profileUrl: string;
   hasHeroVideo: boolean;
   hasHeroPoster: boolean;
-  source: "live" | "fallback";
 }
 
 export function EditorialHero({
   login,
   bio,
-  publicRepos,
-  liveDeployments,
-  profileUrl,
   hasHeroVideo,
   hasHeroPoster,
-  source,
 }: EditorialHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,7 +46,6 @@ export function EditorialHero({
 
   return (
     <section
-      id="top"
       ref={sectionRef}
       aria-labelledby="hero-heading"
       className="mx-auto max-w-[1440px] px-4 pt-5 pb-10 sm:px-6 sm:pt-7 lg:px-10 lg:pb-16"
@@ -116,7 +107,7 @@ export function EditorialHero({
             PROFILE / @{login}
           </p>
           <p className="font-mono-editorial text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-            01 / 04 · {source === "live" ? "SYNCED FROM GITHUB" : "CACHED GITHUB SNAPSHOT"}
+            01 / 03 · CASE STUDIES &amp; ARCHITECTURE
           </p>
         </div>
 
@@ -147,8 +138,8 @@ export function EditorialHero({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <RollingPill href="#selected-work" label="View selected work" variant="accent" />
-              <RollingPill href={profileUrl} label="GitHub profile" variant="outline" external />
+              <RollingPill href="#selected-work" label="Explore case studies" variant="accent" />
+              <RollingPill href="#about" label="About me" variant="outline" />
               <RollingPill
                 href={portfolioConfig.linkedinUrl}
                 label="LinkedIn"
@@ -161,7 +152,7 @@ export function EditorialHero({
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[rgba(16,17,15,0.72)] px-4 py-3 sm:px-7 lg:px-10">
           <p className="font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-            Built from public work · {publicRepos} repositories · {liveDeployments} live
+            3 Case Studies · Simulation, Security &amp; Full-Stack · Rabat, Morocco
           </p>
 
           <a

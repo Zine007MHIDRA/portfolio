@@ -119,7 +119,7 @@ export const fallbackRepos: GitHubRepoRaw[] = [
     language: "Python",
     stargazers_count: 2,
     forks_count: 0,
-    homepage: "https://f1simulator.streamlit.app/",
+    homepage: "https://f1-lap-strat-sim.vercel.app/",
     html_url: "https://github.com/Zine007MHIDRA/F1LapStratSim",
     fork: false,
     archived: false,

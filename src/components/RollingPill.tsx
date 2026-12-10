@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 type PillVariant = "accent" | "outline" | "subtle";
@@ -63,6 +64,14 @@ export function RollingPill({
   );
 
   if (href) {
+    if (href.startsWith("/") && !external) {
+      return (
+        <Link href={href} aria-label={ariaLabel} className={shared}>
+          {content}
+        </Link>
+      );
+    }
+
     return (
       <a
         href={href}
